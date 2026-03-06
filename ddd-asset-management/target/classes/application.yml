@@ -1,0 +1,50 @@
+server:
+  port: ${SERVER_PORT:8983}
+
+spring:
+  application:
+    name: ddd-asset-management
+  config:
+    import: optional:nacos:223.2.46.78:8848
+  cloud:
+    compatibility-verifier:
+      enabled: false
+    nacos:
+      server-addr: 223.2.46.78:8848
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/asset_db}
+
+dubbo:
+  application:
+    name: ${spring.application.name}
+    qos-enable: false
+    metadata-type: local
+    registry-mode: instance
+    compiler: javassist
+  # 忽略虚拟网卡，自动绑定物理网卡
+  network:
+    ignored-interfaces:
+      - VMware Network Adapter VMnet1
+      - VMware Network Adapter VMnet8
+      - vEthernet (Default Switch)
+  protocol:
+    name: dubbo
+    port: ${DUBBO_PORT:20887}
+    host: 223.2.37.24
+  registry:
+    address: ${DUBBO_REGISTRY_ADDRESS:nacos://223.2.46.78:8848}
+    check: ${DUBBO_REGISTRY_CHECK:false}
+  # 自定义元数据上传器配置 (通过Starter自动生效)
+  metadata:
+    uploader:
+      enabled: true
+      config-group: METADATA
+      service-version: 1.0.0
+      application-description-suffix: Dubbo服务提供者应用
+      verbose-logging: true
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  accessKey: ${MINIO_ACCESS_KEY:minioadmin}
+  secretKey: ${MINIO_SECRET_KEY:minioadmin}

@@ -1,0 +1,53 @@
+server:
+  port: 8986
+
+spring:
+  application:
+    name: scene-service
+  config:
+    import: optional:nacos:223.2.46.78:8848
+  cloud:
+    compatibility-verifier:
+      enabled: false
+    nacos:
+      server-addr: 223.2.46.78:8848
+  datasource:
+    url: jdbc:postgresql://localhost:5432/scene_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.datascenecontainer.scene.infrastructure.persistence.mybatis
+  configuration:
+    map-underscore-to-camel-case: true
+
+dubbo:
+  application:
+    name: scene-service
+    qos-enable: false
+    metadata-type: local
+  network:
+    ignored-interfaces:
+      - VMware Network Adapter VMnet1
+      - VMware Network Adapter VMnet8
+      - vEthernet (Default Switch)
+  protocol:
+    name: dubbo
+    port: 20881
+    host: 223.2.37.24
+  registry:
+    address: nacos://223.2.46.78:8848
+    registry-mode: instance
+  metadata:
+    uploader:
+      enabled: true
+      config-group: METADATA
+      service-version: 1.0.0
+      application-description-suffix: 场景服务
+      verbose-logging: true

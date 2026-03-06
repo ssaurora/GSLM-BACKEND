@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.datascenecontainer.scene.infrastructure.persistence.mybatis.SceneRegistryMapper">
+
+    <resultMap id="BaseResultMap" type="com.datascenecontainer.scene.domain.registry.model.SceneRegistry">
+        <id column="id" property="id" jdbcType="VARCHAR"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="type" property="type" jdbcType="VARCHAR"/>
+        <result column="thumbnail" property="thumbnail" jdbcType="VARCHAR"/>
+        <result column="created_user" property="createdUser" jdbcType="VARCHAR"/>
+        <result column="edit_count" property="editCount" jdbcType="BIGINT"/>
+        <result column="created_time" property="createdTime" jdbcType="VARCHAR"/>
+        <result column="updated_time" property="updatedTime" jdbcType="VARCHAR"/>
+        <result column="is_locked" property="isLocked" jdbcType="BOOLEAN"/>
+        <result column="permission_range" property="permissionRange" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, name, type, thumbnail, created_user, edit_count, created_time, updated_time, is_locked, permission_range
+    </sql>
+
+    <insert id="insert" parameterType="com.datascenecontainer.scene.domain.registry.model.SceneRegistry">
+        INSERT INTO dsc_scene (id, name, type, thumbnail, created_user, edit_count, created_time, updated_time, is_locked, permission_range)
+        VALUES (#{id}, #{name}, #{type}, #{thumbnail}, #{createdUser}, #{editCount}, #{createdTime}, #{updatedTime}, #{isLocked}, #{permissionRange})
+    </insert>
+
+    <update id="update" parameterType="com.datascenecontainer.scene.domain.registry.model.SceneRegistry">
+        UPDATE dsc_scene
+        SET name = #{name},
+            type = #{type},
+            thumbnail = #{thumbnail},
+            updated_time = #{updatedTime},
+            edit_count = #{editCount},
+            is_locked = #{isLocked},
+            permission_range = #{permissionRange}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM dsc_scene WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM dsc_scene
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM dsc_scene
+        WHERE created_user = #{userId}
+        <if test="keyword != null and keyword != ''">
+            AND name LIKE concat('%', #{keyword}, '%')
+        </if>
+        ORDER BY updated_time DESC
+        OFFSET #{offset} LIMIT #{limit}
+    </select>
+
+    <select id="countList" resultType="long">
+        SELECT COUNT(*)
+        FROM dsc_scene
+        WHERE created_user = #{userId}
+        <if test="keyword != null and keyword != ''">
+            AND name LIKE concat('%', #{keyword}, '%')
+        </if>
+    </select>
+
+</mapper>

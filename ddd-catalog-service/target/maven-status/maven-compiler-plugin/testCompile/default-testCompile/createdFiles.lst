@@ -1,0 +1,5 @@
+com\datascenecontainer\catalog\CatalogUseCaseTest.class
+com\datascenecontainer\catalog\testdoubles\FixedClock.class
+com\datascenecontainer\catalog\testdoubles\InMemoryCatalogRepository.class
+com\datascenecontainer\catalog\testdoubles\RecordingFileDeletionService$Call.class
+com\datascenecontainer\catalog\testdoubles\RecordingFileDeletionService.class

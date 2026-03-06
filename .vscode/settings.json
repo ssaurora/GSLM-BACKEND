@@ -1,0 +1,16 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.import.maven.enabled": true,
+  "maven.view": "flat",
+  "java.test.config": [
+    {
+      "name": "SpringTest",
+      "workingDirectory": "${workspaceFolder}",
+      "vmArgs": ["-Djdk.attach.allowAttachSelf=true"]
+    }
+  ],
+  "java.compile.nullAnalysis.mode": "automatic",
+  "maven.terminal.useJavaHome": true,
+  "java.configuration.maven.userSettings": "E:\\\\Program Files\\\\maven\\\\settings-nexus.xml",
+  "java.configuration.maven.globalSettings": "E:\\\\Program Files\\\\maven\\\\settings-nexus.xml"
+}

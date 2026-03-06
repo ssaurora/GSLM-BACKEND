@@ -1,0 +1,55 @@
+server:
+  port: 8987
+
+spring:
+  application:
+    name: workflow-service
+  config:
+    import: optional:nacos:223.2.46.78:8848
+  cloud:
+    compatibility-verifier:
+      enabled: false
+    nacos:
+      server-addr: 223.2.46.78:8848
+  datasource:
+    url: jdbc:postgresql://localhost:5432/workflow_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.datascenecontainer.workflow.infrastructure.persistence.po
+  configuration:
+    map-underscore-to-camel-case: true
+
+dubbo:
+  application:
+    name: workflow-service
+    qos-enable: false
+    metadata-type: local
+  # 忽略虚拟网卡，自动绑定物理网卡
+  network:
+    ignored-interfaces:
+      - VMware Network Adapter VMnet1
+      - VMware Network Adapter VMnet8
+      - vEthernet (Default Switch)
+  protocol:
+    name: dubbo
+    port: 20886
+    host: 223.2.37.24
+  registry:
+    address: nacos://223.2.46.78:8848
+    registry-mode: instance
+  # 自定义元数据上传器配置 (通过Starter自动生效)
+  metadata:
+    uploader:
+      enabled: true
+      config-group: METADATA
+      service-version: 1.0.0
+      application-description-suffix: Dubbo服务提供者应用
+      verbose-logging: true

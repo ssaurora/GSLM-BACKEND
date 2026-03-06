@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.datascenecontainer.scene.infrastructure.persistence.mybatis.VisualizationSceneMapper">
+
+    <resultMap id="BaseResultMap" type="com.datascenecontainer.scene.domain.visualization.model.VisualizationScene">
+        <id column="id" property="id" jdbcType="VARCHAR"/>
+        <result column="sources" property="sources" typeHandler="com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonListTypeHandler" javaType="java.util.List"/>
+        <result column="layers" property="layers" typeHandler="com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonListTypeHandler" javaType="java.util.List"/>
+        <result column="pos" property="pos" typeHandler="com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonTypeHandler" javaType="com.alibaba.fastjson.JSONObject"/>
+        <result column="map_params" property="mapParams" typeHandler="com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonTypeHandler" javaType="com.datascenecontainer.scene.domain.visualization.model.MapParams"/>
+    </resultMap>
+
+    <insert id="insert">
+        INSERT INTO visualization_scene (id, sources, layers, pos, map_params)
+        VALUES (#{id}, 
+                #{sources, typeHandler=com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonListTypeHandler}, 
+                #{layers, typeHandler=com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonListTypeHandler}, 
+                #{pos, typeHandler=com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonTypeHandler}, 
+                #{mapParams, typeHandler=com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonTypeHandler})
+    </insert>
+
+    <update id="update">
+        UPDATE visualization_scene
+        SET sources = #{sources, typeHandler=com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonListTypeHandler},
+            layers = #{layers, typeHandler=com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonListTypeHandler},
+            pos = #{pos, typeHandler=com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonTypeHandler},
+            map_params = #{mapParams, typeHandler=com.datascenecontainer.scene.infrastructure.persistence.mybatis.handler.JsonTypeHandler}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM visualization_scene WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT id, sources, layers, pos, map_params
+        FROM visualization_scene
+        WHERE id = #{id}
+    </select>
+
+</mapper>

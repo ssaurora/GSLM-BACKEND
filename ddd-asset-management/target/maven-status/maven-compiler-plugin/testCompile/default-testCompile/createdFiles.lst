@@ -1,0 +1,6 @@
+com\datascenecontainer\asset\testdoubles\InMemoryAssetRepository.class
+com\datascenecontainer\asset\testdoubles\InMemoryObjectStorage.class
+com\datascenecontainer\asset\testdoubles\InMemoryUploadTaskRepository$TaskState.class
+com\datascenecontainer\asset\AssetUseCaseTest.class
+com\datascenecontainer\asset\testdoubles\InMemoryUploadTaskRepository.class
+com\datascenecontainer\asset\ContextLoadTest.class
